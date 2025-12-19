@@ -1,0 +1,245 @@
+{
+  "agent_name": "Architecture Cost Analyzer Agent",
+  "agent_id": "69453ac78c35493b7de6ebfc",
+  "agent_purpose": "Analyzes problem statements and provides comprehensive cost estimates with architecture design",
+  "description": "Returns structured JSON with full cost breakdown, component analysis, token estimates, and optimization recommendations",
+  "response_schema": {
+    "architecture": {
+      "type": "string",
+      "agents": [
+        {
+          "name": "string",
+          "role": "string",
+          "components": [
+            "string"
+          ]
+        }
+      ],
+      "description": "string"
+    },
+    "components": {
+      "agents": {
+        "count": "number",
+        "unitCost": "number",
+        "totalCost": "number",
+        "description": "string"
+      },
+      "sessions": {
+        "monthlyCount": "number",
+        "unitCost": "number",
+        "totalCost": "number",
+        "description": "string"
+      },
+      "knowledgeBases": {
+        "count": "number",
+        "creationCost": "number",
+        "monthlyRetrievals": "number",
+        "retrievalUnitCost": "number",
+        "totalCost": "number",
+        "description": "string"
+      },
+      "tools": {
+        "count": "number",
+        "unitCost": "number",
+        "totalCost": "number",
+        "description": "string"
+      },
+      "rai": {
+        "enabled": "boolean",
+        "monthlyCount": "number",
+        "unitCost": "number",
+        "totalCost": "number",
+        "description": "string"
+      }
+    },
+    "tokens": {
+      "model": "string",
+      "inputTokensPerQuery": "number",
+      "outputTokensPerQuery": "number",
+      "monthlyQueries": "number",
+      "estimatedTotalInputTokens": "number",
+      "estimatedTotalOutputTokens": "number",
+      "inputTokenUnitCost": "number",
+      "outputTokenUnitCost": "number",
+      "totalTokenCost": "number",
+      "description": "string"
+    },
+    "costs": {
+      "oneTimeSetupCost": "number",
+      "monthlyCost": "number",
+      "totalAnnualCost": "number",
+      "breakdown": {
+        "creationCosts": "number",
+        "usageCosts": "number",
+        "tokenCosts": "number"
+      },
+      "costPerQuery": "number"
+    },
+    "recommendations": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "architecture": {
+      "type": "Single Agent",
+      "agents": [
+        {
+          "name": "Customer Support Chatbot",
+          "role": "Handles customer queries, retrieves information from product documentation, and creates support tickets in Zendesk when required.",
+          "components": [
+            "Product Documentation Knowledge Base",
+            "Zendesk Integration"
+          ]
+        }
+      ],
+      "description": "A single agent serves as the customer support interface, leveraging a knowledge base containing product documentation for answering queries and integrating with Zendesk to create tickets for escalated issues."
+    },
+    "components": {
+      "agents": {
+        "count": 1,
+        "unitCost": 0.05,
+        "totalCost": 0.05,
+        "description": "One agent for customer support chatbot."
+      },
+      "sessions": {
+        "monthlyCount": 5000,
+        "unitCost": 0.05,
+        "totalCost": 250,
+        "description": "Each customer query initiates a session. Estimated 5000 sessions monthly."
+      },
+      "knowledgeBases": {
+        "count": 1,
+        "creationCost": 1.0,
+        "monthlyRetrievals": 5000,
+        "retrievalUnitCost": 0.05,
+        "totalCost": 251.0,
+        "description": "One-time creation for product documentation KB; each query triggers a KB retrieval (5000/month)."
+      },
+      "tools": {
+        "count": 1,
+        "unitCost": 0.1,
+        "totalCost": 0.1,
+        "description": "Integration with Zendesk for ticket creation."
+      },
+      "rai": {
+        "enabled": true,
+        "monthlyCount": 5000,
+        "unitCost": 0.01,
+        "totalCost": 50,
+        "description": "RAI (Retrieval Augmented Indexing) enabled for better KB retrieval accuracy; applied at each query."
+      }
+    },
+    "tokens": {
+      "model": "gpt-5-mini",
+      "inputTokensPerQuery": 2000,
+      "outputTokensPerQuery": 1000,
+      "monthlyQueries": 5000,
+      "estimatedTotalInputTokens": 10000000,
+      "estimatedTotalOutputTokens": 5000000,
+      "inputTokenUnitCost": 2e-05,
+      "outputTokenUnitCost": 4e-05,
+      "totalTokenCost": 400,
+      "description": "Estimated per-query token usage for medium-complexity knowledge-based support: 2000 input & 1000 output tokens. Applied across 5000 queries per month."
+    },
+    "costs": {
+      "oneTimeSetupCost": 1.15,
+      "monthlyCost": 951,
+      "totalAnnualCost": 11413.15,
+      "breakdown": {
+        "creationCosts": 1.15,
+        "usageCosts": 551,
+        "tokenCosts": 400
+      },
+      "costPerQuery": 0.1902
+    },
+    "recommendations": [
+      "If response quality remains acceptable, consider using GPT-5 Nano to further reduce token costs.",
+      "Reduce KB retrievals by implementing basic intent filtering\u2014if some queries don't require documentation lookup.",
+      "Monitor Zendesk ticket creation volume; reducing unnecessary ticketing can save integration/API and organizational costs.",
+      "Review monthly query and token usage after launch to fine-tune architecture and manage costs."
+    ]
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "architecture": {
+      "type": "Single Agent",
+      "agents": [
+        {
+          "name": "Customer Support Chatbot",
+          "role": "Handles customer queries, retrieves information from product documentation, and creates support tickets in Zendesk when required.",
+          "components": [
+            "Product Documentation Knowledge Base",
+            "Zendesk Integration"
+          ]
+        }
+      ],
+      "description": "A single agent serves as the customer support interface, leveraging a knowledge base containing product documentation for answering queries and integrating with Zendesk to create tickets for escalated issues."
+    },
+    "components": {
+      "agents": {
+        "count": 1,
+        "unitCost": 0.05,
+        "totalCost": 0.05,
+        "description": "One agent for customer support chatbot."
+      },
+      "sessions": {
+        "monthlyCount": 5000,
+        "unitCost": 0.05,
+        "totalCost": 250,
+        "description": "Each customer query initiates a session. Estimated 5000 sessions monthly."
+      },
+      "knowledgeBases": {
+        "count": 1,
+        "creationCost": 1.0,
+        "monthlyRetrievals": 5000,
+        "retrievalUnitCost": 0.05,
+        "totalCost": 251.0,
+        "description": "One-time creation for product documentation KB; each query triggers a KB retrieval (5000/month)."
+      },
+      "tools": {
+        "count": 1,
+        "unitCost": 0.1,
+        "totalCost": 0.1,
+        "description": "Integration with Zendesk for ticket creation."
+      },
+      "rai": {
+        "enabled": true,
+        "monthlyCount": 5000,
+        "unitCost": 0.01,
+        "totalCost": 50,
+        "description": "RAI (Retrieval Augmented Indexing) enabled for better KB retrieval accuracy; applied at each query."
+      }
+    },
+    "tokens": {
+      "model": "gpt-5-mini",
+      "inputTokensPerQuery": 2000,
+      "outputTokensPerQuery": 1000,
+      "monthlyQueries": 5000,
+      "estimatedTotalInputTokens": 10000000,
+      "estimatedTotalOutputTokens": 5000000,
+      "inputTokenUnitCost": 2e-05,
+      "outputTokenUnitCost": 4e-05,
+      "totalTokenCost": 400,
+      "description": "Estimated per-query token usage for medium-complexity knowledge-based support: 2000 input & 1000 output tokens. Applied across 5000 queries per month."
+    },
+    "costs": {
+      "oneTimeSetupCost": 1.15,
+      "monthlyCost": 951,
+      "totalAnnualCost": 11413.15,
+      "breakdown": {
+        "creationCosts": 1.15,
+        "usageCosts": 551,
+        "tokenCosts": 400
+      },
+      "costPerQuery": 0.1902
+    },
+    "recommendations": [
+      "If response quality remains acceptable, consider using GPT-5 Nano to further reduce token costs.",
+      "Reduce KB retrievals by implementing basic intent filtering\u2014if some queries don't require documentation lookup.",
+      "Monitor Zendesk ticket creation volume; reducing unnecessary ticketing can save integration/API and organizational costs.",
+      "Review monthly query and token usage after launch to fine-tune architecture and manage costs."
+    ]
+  },
+  "test_timestamp": "2025-12-19T11:45:25.942468",
+  "test_passed": false
+}
